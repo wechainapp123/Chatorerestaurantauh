@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatore Restaurant - Abu Dhabi ka Asli Swad</title>
+  <meta name="description" content="Pure Vegetarian and Jain Friendly Indian Street Food in Abu Dhabi. Enjoy Pav Bhaji, Chole Bhature, Samosa, Falooda, Lassi, and more.">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Web Showcase Background Accents -->
+  <div class="web-decor">
+    <div class="web-decor-circle web-decor-1"></div>
+    <div class="web-decor-circle web-decor-2"></div>
+  </div>
+
+  <!-- Physical Mobile Device Mockup Frame -->
+  <div class="device-container">
+    <!-- Physical buttons -->
+    <div class="device-btn device-btn-volume-up"></div>
+    <div class="device-btn device-btn-volume-down"></div>
+    <div class="device-btn device-btn-power"></div>
+
+    <div class="device-screen">
+      
+      <!-- Interactive Dynamic Island -->
+      <div class="dynamic-island" id="dynamic-island">
+        <div class="dynamic-island-camera"></div>
+        <div class="dynamic-island-sensor"></div>
+        <!-- Hover / Expanded Content -->
+        <div class="dynamic-island-content" id="island-expanded-content">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="pure-veg-dot" style="background: var(--highlight);"></span>
+            <span>Chatore Delivery</span>
+          </div>
+          <span style="color: var(--highlight); font-weight: 700;" id="island-timer">Arriving in 24m</span>
+        </div>
+      </div>
+
+      <!-- Phone Status Bar -->
+      <div class="status-bar">
+        <div class="status-bar-left" id="status-time">18:14</div>
+        <div class="status-bar-right">
+          <!-- Signal Icon -->
+          <svg class="status-icon" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="2" y="16" width="3" height="5" rx="1"/>
+            <rect x="7" y="12" width="3" height="9" rx="1"/>
+            <rect x="12" y="8" width="3" height="13" rx="1"/>
+            <rect x="17" y="3" width="3" height="18" rx="1"/>
+          </svg>
+          <!-- Wifi Icon -->
+          <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+            <path d="M8.5 16.1a5 5 0 0 1 7 0"/>
+            <line x1="12" y1="20" x2="12.01" y2="20" stroke-width="3"/>
+          </svg>
+          <!-- Battery Icon -->
+          <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="16" height="12" rx="2"/>
+            <line x1="22" y1="9" x2="22" y2="13" stroke-linecap="round" stroke-width="3"/>
+            <rect x="4" y="7" width="10" height="8" rx="1" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Push Notification Overlay (Toast) -->
+      <div class="push-toast" id="push-toast">
+        <div class="push-toast-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </div>
+        <div class="push-toast-content">
+          <div class="push-toast-title">
+            <span id="toast-title-text">Chatore Restaurant</span>
+            <span>Just Now</span>
+          </div>
+          <div class="push-toast-body" id="toast-body-text">Fresh Samosas just made! Order now.</div>
+        </div>
+      </div>
+
+      <!-- App Viewport (Holds Screens) -->
+      <div class="app-viewport">
+
+        <!-- SCREEN 1: SPLASH SCREEN -->
+        <div class="screen active" id="screen-splash" view-transition-name="splash">
+          <div class="splash-bg-pattern"></div>
+          <div class="splash-content">
+            <div class="splash-logo-container">
+              <div class="splash-logo">
+                Chatore
+                <span>Abu Dhabi</span>
+              </div>
+            </div>
+            <h1 class="splash-title">Chatore</h1>
+            <p class="splash-tagline">Abu Dhabi ka Asli Swad</p>
+            <div class="splash-loader"></div>
+          </div>
+        </div>
+
+        <!-- SCREEN 2: HOME SCREEN -->
+        <div class="screen" id="screen-home" view-transition-name="home">
+          <div class="home-header">
+            <div class="home-header-title">
+              <h1>Welcome to Chatore</h1>
+              <span>
+                <span class="veg-icon"><span class="veg-icon-dot"></span></span>
+                Pure Vegetarian & Jain Friendly
+              </span>
+            </div>
+            <button class="home-profile-btn" onclick="navigateToTab('profile')">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="Guest Profile">
+            </button>
+          </div>
+
+          <!-- Daily Special Banner -->
+          <div class="special-banner-wrapper" onclick="quickActionMenu('Snacks')">
+            <div class="special-info">
+              <h3>Today's Special</h3>
+              <p>Chole Bhature at AED 18</p>
+            </div>
+            <button class="special-order-btn">Order Now</button>
+          </div>
+
+          <!-- Featured Card Section -->
+          <div class="section-title-row">
+            <h2>Featured Dish</h2>
+            <a href="#" onclick="navigateToTab('menu'); return false;">View All</a>
+          </div>
+
+          <div class="featured-card">
+            <div class="featured-img-container">
+              <img src="assets/pav_bhaji.jpg" alt="Pav Bhaji" id="featured-dish-img">
+              <div class="featured-tag">
+                <span class="pure-veg-dot" style="background: var(--highlight);"></span>
+                Must Try
+              </div>
+            </div>
+            <div class="featured-details">
+              <div class="featured-title-row">
+                <h3>Mumbai Style Pav Bhaji</h3>
+                <span class="featured-price">AED 22</span>
+              </div>
+              <p class="featured-desc">Spicy mashed potato curry cooked in butter, served with two soft toasted butter pav bread buns, onions, and lemon.</p>
+              <div class="featured-action-row">
+                <span class="jain-badge">
+                  <span class="veg-icon" style="width: 10px; height: 10px; padding: 1px;"><span class="veg-icon-dot" style="width: 4px; height: 4px;"></span></span>
+                  Jain option available
+                </span>
+                <button class="btn-add-cart" onclick="addFeaturedToCart(1, 'Mumbai Style Pav Bhaji', 22, 'pav_bhaji.jpg')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions Grid -->
+          <div class="section-title-row">
+            <h2>Quick Actions</h2>
+          </div>
+          <div class="quick-actions-grid">
+            <div class="quick-action-btn" onclick="navigateToTab('menu')">
+              <div class="quick-action-icon qa-order">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              </div>
+              <span>Order Now</span>
+            </div>
+            <div class="quick-action-btn" onclick="quickActionMenu('All')">
+              <div class="quick-action-icon qa-menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+              </div>
+              <span>View Menu</span>
+            </div>
+            <div class="quick-action-btn" onclick="goToTracking()">
+              <div class="quick-action-icon qa-track">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <span>Track Order</span>
+            </div>
+            <div class="quick-action-btn" onclick="navigateToTab('rewards')">
+              <div class="quick-action-icon qa-rewards">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              </div>
+              <span>Loyalty Rewards</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCREEN 3: MENU SCREEN -->
+        <div class="screen" id="screen-menu" view-transition-name="menu">
+          <div class="screen-header">
+            <h1>Our Menu</h1>
+            <!-- Category Tabs Slider -->
+            <div class="category-tabs-container" id="category-tabs">
+              <div class="category-tab active" onclick="filterCategory('All', this)">All</div>
+              <div class="category-tab" onclick="filterCategory('Chaat', this)">Chaat</div>
+              <div class="category-tab" onclick="filterCategory('Main Course', this)">Main Course</div>
+              <div class="category-tab" onclick="filterCategory('Snacks', this)">Snacks</div>
+              <div class="category-tab" onclick="filterCategory('Drinks', this)">Drinks</div>
+              <div class="category-tab" onclick="filterCategory('Desserts', this)">Desserts</div>
+              <div class="category-tab" onclick="filterCategory('Jain Special', this)">Jain Special</div>
+            </div>
+          </div>
+
+          <!-- Menu Items List -->
+          <div class="menu-items-list" id="menu-items-container">
+            <!-- Injected by JavaScript -->
+          </div>
+        </div>
+
+        <!-- SCREEN 4: ORDER / CART SCREEN -->
+        <div class="screen" id="screen-cart" view-transition-name="cart">
+          <div class="screen-header">
+            <h1>Your Order</h1>
+          </div>
+
+          <!-- Empty Cart View -->
+          <div class="empty-cart-view" id="empty-cart-view">
+            <svg class="empty-cart-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"></path>
+            </svg>
+            <h3>Your cart is empty</h3>
+            <p>Go to the menu to add some delicious authentic street food!</p>
+            <button class="btn-checkout" style="margin-top: 20px; width: auto; display: inline-flex;" onclick="navigateToTab('menu')">Go to Menu</button>
+          </div>
+
+          <div id="cart-content-view" style="display: none;">
+            <!-- Cart Items List -->
+            <div class="cart-list" id="cart-items-container">
+              <!-- Injected by JS -->
+            </div>
+
+            <!-- Order Type Toggle -->
+            <div class="delivery-toggle-container">
+              <button class="delivery-toggle-btn active" id="btn-toggle-delivery" onclick="toggleOrderType('Delivery')">Delivery</button>
+              <button class="delivery-toggle-btn" id="btn-toggle-pickup" onclick="toggleOrderType('Pickup')">Pickup</button>
+            </div>
+
+            <!-- Delivery Address Inputs -->
+            <div class="input-section" id="address-section">
+              <div class="input-group">
+                <label for="cart-address">Abu Dhabi Delivery Address</label>
+                <input type="text" id="cart-address" class="input-field" value="Hamdan Street, Sector E-10, Abu Dhabi, UAE">
+              </div>
+            </div>
+
+            <!-- Direct Order Commission Free Notice -->
+            <div class="direct-order-notice">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 11l2 2 4-4"></path>
+              </svg>
+              <div class="direct-order-text">
+                <strong>Zero Commission Direct Order</strong><br>
+                Ordering direct saves Chatore 20% on Talabat/Zomato fees. We pass these savings to you via Rewards!
+              </div>
+            </div>
+
+            <!-- Payment Selector -->
+            <div class="payment-selector">
+              <div class="notif-section-title" style="padding: 0 0 8px 0;">Payment Method</div>
+              <div class="payment-grid">
+                <div class="payment-card active" onclick="selectPayment('Card', this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                  </svg>
+                  <span>Card</span>
+                </div>
+                <div class="payment-card" onclick="selectPayment('Cash', this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                  </svg>
+                  <span>Cash on Del</span>
+                </div>
+                <div class="payment-card" onclick="selectPayment('ApplePay', this)">
+                  <!-- Apple Logo representation -->
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71,19.5 C17.88,20.74 17,21.95 15.66,21.97 C14.32,22 13.89,21.18 12.37,21.18 C10.84,21.18 10.37,21.95 9.1,22 C7.79,22.05 6.8,20.68 5.96,19.47 C4.25,17 2.94,12.45 4.7,9.39 C5.57,7.87 7.13,6.91 8.82,6.88 C10.1,6.86 11.32,7.75 12.11,7.75 C12.89,7.75 14.37,6.68 15.92,6.84 C16.57,6.87 18.39,7.1 19.56,8.82 C19.47,8.88 17.39,10.1 17.41,12.63 C17.44,15.65 20.06,16.66 20.1,16.67 C20.08,16.74 19.67,18.11 18.71,19.5 M15.97,4.17 C16.63,3.37 17.07,2.28 16.95,1 C16,1.04 14.9,1.6 14.24,2.38 C13.68,3.04 13.19,4.14 13.34,5.39 C14.39,5.47 15.4,4.88 15.97,4.17 Z"/>
+                  </svg>
+                  <span>Apple Pay</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summary-subtotal">AED 0.00</span>
+              </div>
+              <div class="summary-row" id="delivery-row">
+                <span>Delivery Fee</span>
+                <span id="summary-delivery">AED 5.00</span>
+              </div>
+              <div class="summary-row">
+                <span>VAT (5%)</span>
+                <span id="summary-vat">AED 0.00</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total</span>
+                <span id="summary-total">AED 0.00</span>
+              </div>
+            </div>
+
+            <!-- Checkout Action -->
+            <div class="checkout-footer">
+              <button class="btn-checkout" onclick="placeOrder()">
+                Place Order (Direct)
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCREEN 5: ORDER TRACKING SCREEN -->
+        <div class="screen" id="screen-tracking" view-transition-name="tracking">
+          <div class="screen-header">
+            <h1>Track Order</h1>
+          </div>
+
+          <!-- Live Status Card -->
+          <div class="tracking-card">
+            <div class="tracking-info">
+              <h3>Estimated Delivery</h3>
+              <p id="tracking-timer">Arriving in 24 mins</p>
+            </div>
+            <button class="contact-btn" onclick="simulateCall()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              Call Chatore
+            </button>
+          </div>
+
+          <!-- Animated Map Placeholder -->
+          <div class="map-placeholder">
+            <!-- Simulated Delivery Map -->
+            <svg class="map-svg" viewBox="0 0 350 190">
+              <!-- Grid background -->
+              <defs>
+                <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                  <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#E3DDD3" stroke-width="1" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#grid)" />
+              
+              <!-- Map Parks/Green zones -->
+              <rect x="20" y="20" width="100" height="60" rx="10" fill="#D3EAD4" opacity="0.7"/>
+              <rect x="220" y="100" width="110" height="70" rx="10" fill="#D3EAD4" opacity="0.7"/>
+
+              <!-- Map Road outlines -->
+              <path class="map-road-border" d="M 30 110 L 150 110 L 150 40 L 320 40" />
+              <path class="map-road" d="M 30 110 L 150 110 L 150 40 L 320 40" />
+
+              <!-- Secondary roads -->
+              <path d="M 150 110 L 150 160 M 70 40 L 70 170" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+              <!-- Labels -->
+              <text x="35" y="130" fill="#908779" font-size="10" font-weight="700">Corniche Rd</text>
+              <text x="240" y="30" fill="#908779" font-size="10" font-weight="700">Hamdan Street</text>
+
+              <!-- Restaurant Pin (Origin) -->
+              <g class="map-pin" transform="translate(30, 110)">
+                <circle cx="0" cy="0" r="10" fill="var(--accent)" />
+                <circle cx="0" cy="0" r="4" fill="var(--white)" />
+                <text x="-25" y="-14" fill="var(--accent)" font-size="10" font-weight="800">Chatore Rest.</text>
+              </g>
+
+              <!-- Customer Pin (Destination) -->
+              <g class="map-pin" transform="translate(320, 40)">
+                <path d="M 0 -12 C -6 -12 -10 -8 -10 -2 C -10 6 0 14 0 14 C 0 14 10 6 10 -2 C 10 -8 6 -12 0 -12 Z" fill="var(--primary)" />
+                <circle cx="0" cy="-4" r="3.5" fill="var(--white)" />
+                <text x="-15" y="-17" fill="var(--primary)" font-size="10" font-weight="800">You</text>
+              </g>
+            </svg>
+
+            <!-- Animated Scooter Marker -->
+            <div class="scooter-delivery-marker" id="scooter-marker">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                <path d="M5 18.5h14"></path>
+                <path d="M5 16h3.5l1.5-6h7l1.5 6H19"></path>
+                <path d="M17 12.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Stepper Checklist -->
+          <div class="stepper-container" id="tracking-stepper">
+            <div class="step-row completed">
+              <div class="step-indicator">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <div class="step-content">
+                <div class="step-title">Order Placed</div>
+                <div class="step-desc">We have received your direct order. Saving 20% commission!</div>
+              </div>
+            </div>
+            
+            <div class="step-row active" id="step-preparing">
+              <div class="step-indicator">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <div class="step-content">
+                <div class="step-title">Being Prepared</div>
+                <div class="step-desc">Our chef is crafting fresh hot street food dishes.</div>
+              </div>
+            </div>
+
+            <div class="step-row" id="step-ready">
+              <div class="step-indicator">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <div class="step-content">
+                <div class="step-title">Ready for Dispatch</div>
+                <div class="step-desc">Freshly prepared and packed. Snug & warm.</div>
+              </div>
+            </div>
+
+            <div class="step-row" id="step-delivery">
+              <div class="step-indicator">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <div class="step-content">
+                <div class="step-title">Out for Delivery</div>
+                <div class="step-desc">Our delivery driver is racing towards Hamdan Street.</div>
+              </div>
+            </div>
+
+            <div class="step-row" id="step-delivered">
+              <div class="step-indicator">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <div class="step-content">
+                <div class="step-title">Delivered</div>
+                <div class="step-desc">Enjoy Abu Dhabi ka Asli Swad! Don't forget to rate us.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCREEN 6: LOYALTY REWARDS -->
+        <div class="screen" id="screen-rewards" view-transition-name="rewards">
+          <div class="screen-header">
+            <h1>Loyalty Program</h1>
+          </div>
+
+          <!-- Loyalty Card -->
+          <div class="rewards-header-card">
+            <div class="rewards-user-row">
+              <div class="rewards-user-info">
+                <h3 id="rewards-user-name">Aarav Sharma</h3>
+                <p id="rewards-tier-badge">Tier: Chaat Lover</p>
+              </div>
+              <div class="rewards-points-badge">
+                <div class="points-val" id="loyalty-points-val">450</div>
+                <div class="points-lbl">Points</div>
+              </div>
+            </div>
+            <div class="rewards-progress-wrapper">
+              <div class="rewards-progress-labels">
+                <span>Progress to next reward</span>
+                <span id="points-progress-text">450 / 500 Points</span>
+              </div>
+              <div class="rewards-progress-bar-bg">
+                <div class="rewards-progress-bar-fill" id="rewards-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reward Tiers List -->
+          <div class="notif-section-title">Your Reward Status</div>
+          <div class="tiers-container">
+            <div class="tier-item completed">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              <div class="tier-title">Foodie</div>
+              <span style="font-size: 8px; opacity:0.8;">Unlocked</span>
+            </div>
+            <div class="tier-item active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <div class="tier-title">Chaat Lover</div>
+              <span style="font-size: 8px; color: var(--primary); font-weight: 700;">Active</span>
+            </div>
+            <div class="tier-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              <div class="tier-title">Champion</div>
+              <span style="font-size: 8px; opacity:0.8;">at 1000 pts</span>
+            </div>
+          </div>
+
+          <!-- Vouchers available -->
+          <div class="notif-section-title">Available Rewards</div>
+          <div class="vouchers-list" id="vouchers-container">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- History -->
+          <div class="notif-section-title">Points History</div>
+          <div class="history-list">
+            <div class="history-item">
+              <div class="history-item-info">
+                <h4>Order #3829 - Delivery</h4>
+                <p>Yesterday, 08:32 PM</p>
+              </div>
+              <div class="history-points">+56 Pts</div>
+            </div>
+            <div class="history-item">
+              <div class="history-item-info">
+                <h4>Order #3711 - Pickup</h4>
+                <p>04 Jul 2026, 01:15 PM</p>
+              </div>
+              <div class="history-points">+38 Pts</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCREEN 7: PROFILE & NOTIFICATIONS PREVIEW -->
+        <div class="screen" id="screen-profile" view-transition-name="profile">
+          <div class="screen-header">
+            <h1>My Profile</h1>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-avatar-big">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150" alt="Avatar">
+            </div>
+            <div class="profile-meta">
+              <h3>Aarav Sharma</h3>
+              <p>+971 50 123 4567</p>
+              <p style="font-weight: 700; color: var(--accent);">Direct Member since 2024</p>
+            </div>
+          </div>
+
+          <!-- Mock Notification triggers -->
+          <div class="notif-section-title">Push Notifications Test</div>
+          <div class="notif-demo-list">
+            <div class="notif-demo-item" onclick="triggerSimulatedNotification(1)">
+              <div class="notif-demo-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              </div>
+              <div class="notif-demo-details">
+                <div class="notif-demo-header">
+                  <span>Fresh Pani Puri Alert!</span>
+                  <span>1s ago</span>
+                </div>
+                <p class="notif-demo-text">"Fresh Pani Puri ready! Order now from Chatore"</p>
+                <span class="notif-demo-hint">Click to trigger alert popup</span>
+              </div>
+            </div>
+
+            <div class="notif-demo-item" onclick="triggerSimulatedNotification(2)">
+              <div class="notif-demo-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </div>
+              <div class="notif-demo-details">
+                <div class="notif-demo-header">
+                  <span>Loyalty Boost Alert</span>
+                  <span>3m ago</span>
+                </div>
+                <p class="notif-demo-text">"You have 450 points. Just 50 more for a FREE Samosa plate!"</p>
+                <span class="notif-demo-hint">Click to trigger alert popup</span>
+              </div>
+            </div>
+
+            <div class="notif-demo-item" onclick="triggerSimulatedNotification(3)">
+              <div class="notif-demo-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              </div>
+              <div class="notif-demo-details">
+                <div class="notif-demo-header">
+                  <span>Chole Bhature Promo</span>
+                  <span>2h ago</span>
+                </div>
+                <p class="notif-demo-text">"Today only: Buy 1 Chole Bhature get 1 FREE"</p>
+                <span class="notif-demo-hint">Click to trigger alert popup</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Persistent Bottom Navigation Bar -->
+      <nav class="bottom-nav">
+        <button class="bottom-nav-item" id="nav-home" onclick="navigateToTab('home')">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Home
+        </button>
+        <button class="bottom-nav-item" id="nav-menu" onclick="navigateToTab('menu')">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          Menu
+        </button>
+        <button class="bottom-nav-item" id="nav-cart" onclick="navigateToTab('cart')" style="position: relative;">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          Cart
+          <div class="cart-badge" id="cart-badge-ui">0</div>
+        </button>
+        <button class="bottom-nav-item" id="nav-rewards" onclick="navigateToTab('rewards')">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          Rewards
+        </button>
+        <button class="bottom-nav-item" id="nav-profile" onclick="navigateToTab('profile')">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Profile
+        </button>
+      </nav>
+
+      <!-- Home Indicator bar at the bottom of the device -->
+      <div class="home-indicator"></div>
+
+    </div>
+
+    <!-- Phone Call overlay simulator -->
+    <div class="call-overlay" id="call-overlay">
+      <div class="call-avatar">
+        <svg fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        </svg>
+      </div>
+      <div class="call-info">
+        <div class="call-name">Chatore Restaurant</div>
+        <div class="call-status" id="call-status-text">Calling...</div>
+      </div>
+      <button class="call-end-btn" onclick="endSimulatedCall()">
+        <svg fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
